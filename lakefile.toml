@@ -9,12 +9,12 @@ leanOptions = [
 [[require]]
 name = "HexPolyTheory"
 git = "https://github.com/leanprover/hex-poly-theory.git"
-rev = "v0.10.0"
+rev = "v0.11.0"
 
 [[require]]
 name = "HexResultant"
 git = "https://github.com/leanprover/hex-resultant.git"
-rev = "v0.10.0"
+rev = "v0.11.0"
 
 [[require]]
 name = "mathlib"
