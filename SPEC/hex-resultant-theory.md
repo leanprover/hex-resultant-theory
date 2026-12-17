@@ -115,12 +115,26 @@ theorem coeffMinorAt_eq_psc [CommRing R] [DecidableEq R]
 
 end Subresultant
 
+/-- A lawful determinant computes the principal subresultant coefficients of
+    a polynomial with itself in closed form: two equal columns below its
+    degree, the empty determinant at it. `pairPscsWith` lists them so. -/
+theorem pscsWith_self [CommRing R] [DecidableEq R]
+    (hdet : Subresultant.LawfulDet det) (r : DensePoly R) :
+    Subresultant.pscsWith det r r = selfPscs r
+
 /-- The executable Collins projection, for any determinant agreeing with the
-    Laplace determinant, has exactly the members of Tau Ceti's. -/
-theorem mem_collinsProjectionWith [CommRing R] [DecidableEq R]
-    (hdet : Subresultant.LawfulDet det) (F : List (DensePoly R)) (a : R) :
-    a ∈ collinsProjectionWith det F ↔
-      a ∈ (F.map toPolynomial).toFinset.collinsProjection
+    Laplace determinant, lists members of Tau Ceti's, and every member of
+    Tau Ceti's is a listed member or its negation: each unordered pair of
+    reducta is computed in one order (`Polynomial.psc_comm`). -/
+theorem mem_collinsProjection_of_mem [CommRing R] [DecidableEq R]
+    (hdet : Subresultant.LawfulDet det) (F : List (DensePoly R)) {a : R}
+    (ha : a ∈ collinsProjectionWith det F) :
+    a ∈ (F.map toPolynomial).toFinset.collinsProjection
+
+theorem exists_mem_collinsProjectionWith [CommRing R] [DecidableEq R]
+    (hdet : Subresultant.LawfulDet det) (F : List (DensePoly R)) {a : R}
+    (ha : a ∈ (F.map toPolynomial).toFinset.collinsProjection) :
+    ∃ q ∈ collinsProjectionWith det F, a = q ∨ a = -q
 
 /-- Multivariate integer families in Tau Ceti's first-variable convention:
     sign-invariant stored representatives `C c * q` (`c ≠ 0`) of every
@@ -349,7 +363,7 @@ HexResultantTheory/
   Specialize.lean      : bivariate specialization and norm corollaries
   Roots.lean           : root-product formula
   Discriminant.lean    : discriminant agreement and squarefree corollaries
-  Collins.lean         : executable Collins projection = Tau Ceti's
+  Collins.lean         : executable Collins projection = Tau Ceti's, up to sign
   CollinsMv.lean       : MvPoly (n+1) ℤ families, finSuccEquiv, stored scaled
                          representatives and sign-invariance
 ```
